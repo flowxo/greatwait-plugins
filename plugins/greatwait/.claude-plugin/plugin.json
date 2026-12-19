@@ -1,0 +1,21 @@
+{
+  "name": "greatwait",
+  "version": "1.0.0+e4ab888c04a8",
+  "description": "Schedule webhook callbacks, inspect deliveries, and forecast upcoming activity with GreatWait.",
+  "author": {
+    "name": "Flow XO",
+    "url": "https://greatwait.dev"
+  },
+  "homepage": "https://greatwait.dev",
+  "repository": "https://github.com/flowxo/greatwait-plugins",
+  "license": "MIT",
+  "keywords": [
+    "webhooks",
+    "scheduling",
+    "callbacks",
+    "cron",
+    "mcp"
+  ],
+  "displayName": "GreatWait",
+  "privacyPolicyUrl": "https://greatwait.dev/legal/privacy"
+}

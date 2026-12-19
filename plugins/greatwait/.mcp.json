@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "greatwait": {
+      "type": "http",
+      "url": "https://api.greatwait.dev/mcp"
+    }
+  }
+}

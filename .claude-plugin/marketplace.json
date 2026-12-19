@@ -1,0 +1,14 @@
+{
+  "name": "greatwait",
+  "description": "Schedule webhook callbacks, inspect deliveries, and forecast upcoming activity with GreatWait.",
+  "owner": {
+    "name": "Flow XO"
+  },
+  "plugins": [
+    {
+      "name": "greatwait",
+      "source": "./plugins/greatwait",
+      "description": "Schedule webhook callbacks, inspect deliveries, and forecast upcoming activity with GreatWait."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 name: greatwait
 description: Schedule a call to the user's own app or any API, and read whether it was delivered, through GreatWait's MCP server, HTTP API or command line.
 metadata:
-  version: "0c5834569226"
+  version: "33a799f04b3c"
 ---
 
 # GreatWait
@@ -10,9 +10,11 @@ metadata:
 Use this when a user wants something to happen later, or on a recurring
 schedule, by having GreatWait call their app or an API they choose.
 
-Source digest sha256:0c583456922647c4256541ea7b7e1610c79cb3f74913281d4329264bdb9b8426. It describes the production API at build 5bd6919564cc and, from npm, @greatwait/api-client@0.3.1, @greatwait/cli@0.3.1 and @greatwait/contracts@0.3.1.
+Source digest sha256:33a799f04b3c075c68d8de2e2064b41663a4ce527f16b5597ecb3abf618484bb. It describes the production API at build 5b3c4e04ad94 and, from npm, @greatwait/api-client@0.4.9, @greatwait/cli@0.4.9 and @greatwait/contracts@0.4.9.
 
 ## Connect
+
+For agent-led sign-up, read the authorization server's discovery metadata. If it advertises agent_auth, follow the document at agent_auth.skill for the browser approval procedure.
 
 - MCP: `https://api.greatwait.dev/mcp`, discovery at `https://api.greatwait.dev/.well-known/oauth-protected-resource/mcp`. OAuth 2.1 with S256 PKCE, or a scoped API key.
 - HTTP API: `https://api.greatwait.dev`, with `Authorization: Bearer`.
@@ -38,8 +40,10 @@ Source digest sha256:0c583456922647c4256541ea7b7e1610c79cb3f74913281d4329264bdb9
 - Preserve the default structured envelope unless the receiver needs direct JSON. POST and PUT support both modes; GET has no body. Header rows have a Secret checkbox; ordinary values read back, secret values are write-only. Keep, replace, remove and inherited-header suppression are explicit actions.
 - For custom calls and safe credential input, read https://docs.greatwait.dev/guides/http-calls. Never print a receiver token or put it in command arguments.
 - Send an `Idempotency-Key` on every create. A replay is safe only with the original request body and key while its receipt remains valid; never use a fresh key to resolve an uncertain create.
-- Branch on a refusal's `code`, never on its prose.
-- Delivery is at least once: a receiver must tolerate the same delivery twice.
+- Branch on a refusal's `code`, never on its prose. For 429, respect the retry hint or back off if one is missing.
+- Read `limits_read` for effective organization allowances before submitting a larger payload or a wide forecast or usage query.
+- Read the bulk preview's target limit and expiration before requesting confirmation. If the selection is refused as too large, narrow the filters or split explicit IDs and preview each smaller selection.
+- The receiver must handle repeated callbacks safely. Check attempts to verify what GreatWait actually sent.
 - A connection works in one project; to work in another, the user connects again.
 
 ## Read more
