@@ -1,16 +1,16 @@
-# GreatWait for Cursor, Gemini CLI, and Antigravity CLI
+# GreatWait plugins for coding agents
 
 <img src="assets/logo.svg" alt="GreatWait" width="96" />
 
 **Reliable webhook scheduling for your agent, your app, and you!**
 
-Connect Cursor, Gemini CLI, or Antigravity CLI to [GreatWait](https://greatwait.dev) to schedule webhook callbacks,
-inspect schedules and delivery attempts, and forecast upcoming webhook activity.
+Connect Claude Code, Codex, Cursor, Gemini CLI, or Antigravity CLI to
+[GreatWait](https://greatwait.dev) to schedule webhook callbacks, inspect schedules and delivery attempts, and forecast upcoming webhook activity.
 Forecasting helps you see what is due before callbacks run.
 
-This repository contains Cursor and Antigravity plugins and a Gemini CLI extension for the
-hosted GreatWait MCP service over Streamable HTTP. It contains only connection
-configuration and a logo; it runs no local server and requires no API key in
+This repository contains Claude Code, Codex, Cursor, and Antigravity plugins and a
+Gemini CLI extension for the hosted GreatWait MCP service over Streamable HTTP.
+It contains only connection configuration, the GreatWait skill, and logos; it runs no local server and requires no API key in
 the wrapper files.
 
 **Review OAuth permissions carefully.** The current OAuth setup can request full
@@ -18,12 +18,31 @@ access, including billing, API keys, and access administration. Decline consent
 if those permissions exceed what you intend to grant. These URL-only wrappers do
 not narrow the service's OAuth permissions or tool catalog.
 
+## Connect with Claude Code
+
+```sh
+claude plugin marketplace add flowxo/greatwait-plugins
+claude plugin install greatwait@greatwait
+claude mcp login plugin:greatwait:greatwait
+```
+
+## Connect with Codex
+
+```sh
+codex plugin marketplace add flowxo/greatwait-plugins
+codex plugin add greatwait@greatwait
+codex mcp login greatwait
+```
+
+The [Claude Code and Codex guide](plugins/greatwait/README.md) covers a first
+callback, updates, uninstalling, and withdrawing access.
+
 ## Connect with Antigravity CLI
 
 Install the plugin directly from this public repository:
 
 ```sh
-agy plugin install https://github.com/flowxo/greatwait-cursor-plugin
+agy plugin install https://github.com/flowxo/greatwait-plugins
 ```
 
 Run `agy plugin list` to confirm `greatwait` is installed and enabled. Open
@@ -42,7 +61,7 @@ See its [account requirements](https://www.antigravity.google/docs/faq/) and
 Install the extension from this public repository:
 
 ```sh
-gemini extensions install https://github.com/flowxo/greatwait-cursor-plugin
+gemini extensions install https://github.com/flowxo/greatwait-plugins
 ```
 
 Review Gemini CLI's installation prompt. Start or restart Gemini CLI, then use
@@ -71,7 +90,7 @@ Install the GreatWait scheduling skill from this repository with the
 [Skills CLI](https://www.skills.sh/docs/cli):
 
 ```sh
-npx skills add flowxo/greatwait-cursor-plugin
+npx skills add flowxo/greatwait-plugins
 ```
 
 Select `greatwait` if the CLI asks which skill to install. The skill explains
@@ -99,7 +118,7 @@ the agent to perform them.
 Cursor supports local plugins in `~/.cursor/plugins/local`:
 
 ```sh
-git clone https://github.com/flowxo/greatwait-cursor-plugin.git \
+git clone https://github.com/flowxo/greatwait-plugins.git \
   ~/.cursor/plugins/local/greatwait
 ```
 
@@ -141,7 +160,7 @@ authorization to use the service.
 - [Gemini CLI extension installation](https://geminicli.com/docs/extensions/reference/#install-an-extension)
 - [Antigravity CLI plugins](https://www.antigravity.google/docs/plugins?tab=cli)
 - [Antigravity MCP configuration](https://www.antigravity.google/docs/mcp)
-- [Report a wrapper issue](https://github.com/flowxo/greatwait-cursor-plugin/issues)
+- [Report a wrapper issue](https://github.com/flowxo/greatwait-plugins/issues)
 
 The [MIT license](LICENSE) covers this wrapper. The hosted service remains
 subject to GreatWait's terms and usage pricing. The GreatWait name and logo
