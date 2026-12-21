@@ -24,7 +24,7 @@ The last command opens your browser. Choose a project and approve the connection
 
 By default, your client asks for access to schedules, endpoints and delivery results. It doesn't ask for billing, API keys or members. Check the list before you approve. To choose the access yourself, connect with an API key that has the scopes you pick. The [MCP guide](https://docs.greatwait.dev/guides/mcp) shows how, without this plugin.
 
-If you already ran `greatwait setup-agent`, you have the same connection and skill and don't need this plugin. To switch, first run `greatwait setup-agent --uninstall --client claude-code` or `--client codex`.
+If you already ran `greatwait setup-agent`, you have the same connection and the full skill and don't need this plugin. To switch, first run `greatwait setup-agent --uninstall --client claude-code` or `--client codex`.
 
 ## Make a first call
 

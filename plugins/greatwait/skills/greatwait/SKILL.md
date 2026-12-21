@@ -1,8 +1,8 @@
 ---
 name: greatwait
-description: Schedule a call to the user's own app or any API, and read whether it was delivered, through GreatWait's MCP server, HTTP API or command line.
+description: Schedule a call to the user's own app or any API, and read whether it was delivered, through GreatWait's MCP server.
 metadata:
-  version: "5d4e3da442f0"
+  version: "841d82482c6f"
 ---
 
 # GreatWait
@@ -10,15 +10,11 @@ metadata:
 Use this when a user wants something to happen later, or on a recurring
 schedule, by having GreatWait call their app or an API they choose.
 
-Source digest sha256:5d4e3da442f0e7fbb9143fa7308a7986a9fc833176cc83eadd4629df5b4ec7e2. It describes the production API at build 03e838f8cfb3 and, from npm, @greatwait/api-client@0.4.10, @greatwait/cli@0.4.10 and @greatwait/contracts@0.4.10.
+Source digest sha256:841d82482c6f7c3386ff041928aa2ae8fda6b515b2615ea06302af0d97ce30f2. It describes the production API at build b22a3f289ae2.
 
 ## Connect
 
-For agent-led sign-up, read the authorization server's discovery metadata. If it advertises agent_auth, follow the document at agent_auth.skill for the browser approval procedure.
-
-- MCP: `https://api.greatwait.dev/mcp`, discovery at `https://api.greatwait.dev/.well-known/oauth-protected-resource/mcp`. OAuth 2.1 with S256 PKCE, or a scoped API key.
-- HTTP API: `https://api.greatwait.dev`, with `Authorization: Bearer`.
-- Command line: `npm install --global @greatwait/cli`.
+This plugin connects to GreatWait's MCP server at `https://api.greatwait.dev/mcp`. The user signs in through the client's OAuth prompt and picks one project. Use the server's tools.
 
 ## Plan the call
 
@@ -38,16 +34,10 @@ For agent-led sign-up, read the authorization server's discovery metadata. If it
 - A destination's signing secret and an API key are shown once. Never print, log, or pass either on a command line.
 - Use only a destination the user authorized. For an explicitly approved disposable test, ask for the user's unique webhook.site URL (for example, `https://webhook.site/paste-your-unique-id`). It is a third party and must receive no real data. Do not create or call a test destination merely because the user asked to see GreatWait work.
 - Preserve the default structured envelope unless the receiver needs direct JSON. POST and PUT support both modes; GET has no body. Header rows have a Secret checkbox; ordinary values read back, secret values are write-only. Keep, replace, remove and inherited-header suppression are explicit actions.
-- For custom calls and safe credential input, read https://docs.greatwait.dev/guides/http-calls. Never print a receiver token or put it in command arguments.
+- Never print a receiver token or put it in command arguments.
 - Send an `Idempotency-Key` on every create. A replay is safe only with the original request body and key while its receipt remains valid; never use a fresh key to resolve an uncertain create.
 - Branch on a refusal's `code`, never on its prose. For 429, respect the retry hint or back off if one is missing.
 - Read `limits_read` for effective organization allowances before submitting a larger payload or a wide forecast or usage query.
 - Read the bulk preview's target limit and expiration before requesting confirmation. If the selection is refused as too large, narrow the filters or split explicit IDs and preview each smaller selection.
 - The receiver must handle repeated callbacks safely. Check attempts to verify what GreatWait actually sent.
 - A connection works in one project; to work in another, the user connects again.
-
-## Read more
-
-- https://docs.greatwait.dev/llms.txt
-- https://docs.greatwait.dev/llms-full.txt
-- https://docs.greatwait.dev/openapi.json
