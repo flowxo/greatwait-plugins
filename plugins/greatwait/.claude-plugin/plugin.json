@@ -1,6 +1,6 @@
 {
   "name": "greatwait",
-  "version": "1.0.0+e4ab888c04a8",
+  "version": "1.0.0+2ef484251edd",
   "description": "Schedule webhook callbacks, inspect deliveries, and forecast upcoming activity with GreatWait.",
   "author": {
     "name": "Flow XO",
