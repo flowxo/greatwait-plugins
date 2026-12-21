@@ -1,7 +1,10 @@
 # GreatWait skill provenance
 
-GreatWait's documentation generator writes this skill and serves it at <https://docs.greatwait.dev/SKILL.md>. On 2026-12-19 this `SKILL.md` was copied from there byte for byte. Both have SHA-256 `10671d88e833eaab19f6f9a64eeb2b0c8f72e1c0721e72577192902fcab15759`. The skill's `metadata.version` is the start of its source digest.
+GreatWait's documentation generator writes two editions of this skill. Don't edit either copy by hand.
 
-Claude Code and Codex use the copy in [`plugins/greatwait`](../../plugins/greatwait/skills/greatwait/SKILL.md). The other clients use this one. Don't edit either by hand. When the served skill changes, replace both with the same bytes.
+- **Full edition** (this folder): served at <https://docs.greatwait.dev/SKILL.md>. Clients other than Claude Code and Codex use it.
+- **Plugin edition**: served at <https://docs.greatwait.dev/plugin/SKILL.md>. Claude Code and Codex use the copy in [`plugins/greatwait`](../../plugins/greatwait/skills/greatwait/SKILL.md). It leaves out the other ways to connect and every instruction to fetch or install something. Claude's plugin directory refuses a plugin whose skill does either.
+
+When the served skills change, copy each one byte for byte from its address. The skill's `metadata.version` is the start of its source digest, and both editions carry the same one.
 
 The [MIT license](../../LICENSE) covers this folder.
