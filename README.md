@@ -2,21 +2,39 @@
 
 <img src="assets/logo.svg" alt="GreatWait" width="96" />
 
-**Reliable webhook scheduling for your agent, your app, and you!**
+Ask your agent to schedule a callback to a URL you control, then check what your server returned. [GreatWait](https://greatwait.dev) runs the scheduler and delivers the requests. These plugins add the skill and connect to the hosted MCP server over Streamable HTTP at `https://api.greatwait.dev/mcp`. You don't need to run a server or put an API key in the plugin.
 
-Connect Claude Code, Codex, Cursor, Gemini CLI, or Antigravity CLI to
-[GreatWait](https://greatwait.dev) to schedule webhook callbacks, inspect schedules and delivery attempts, and forecast upcoming webhook activity.
-Forecasting helps you see what is due before callbacks run.
+## Start here
 
-This repository contains Claude Code, Codex, Cursor, and Antigravity plugins and a
-Gemini CLI extension for the hosted GreatWait MCP service over Streamable HTTP.
-It contains only connection configuration, the GreatWait skill, and logos; it runs no local server and requires no API key in
-the wrapper files.
+You need a GreatWait account, a project you can access and a public HTTPS URL that accepts a POST. Pick one setup method. If you already installed a plugin, go straight to sign-in.
 
-**Review OAuth permissions carefully.** The current OAuth setup can request full
-access, including billing, API keys, and access administration. Decline consent
-if those permissions exceed what you intend to grant. These URL-only wrappers do
-not narrow the service's OAuth permissions or tool catalog.
+| Client      | Quickstart                                                               | Native plugin                                |
+| ----------- | ------------------------------------------------------------------------ | -------------------------------------------- |
+| Claude Code | [Connect Claude Code](https://docs.greatwait.dev/guides/mcp#claude-code) | [Plugin commands](#connect-with-claude-code) |
+| Codex       | [Connect Codex](https://docs.greatwait.dev/guides/mcp#codex)             | [Plugin commands](#connect-with-codex)       |
+| Cursor      | [Connect Cursor](https://docs.greatwait.dev/guides/mcp#cursor)           | [Local plugin](#cursor-local-installation)   |
+
+See also [Replit Agent](https://docs.greatwait.dev/guides/replit), [Gemini CLI](#connect-with-gemini-cli) or [Antigravity CLI](#connect-with-antigravity-cli).
+
+For Claude Code, Codex and Cursor, sign in to GreatWait in your browser. Choose the project you'll use and check the OAuth permissions before you approve. To change projects, reconnect.
+
+By default, your client asks for access to schedules, endpoints and delivery results. It doesn't ask for billing, API keys or members. Check the list before you approve. To choose the access yourself, connect with an API key that has the scopes you pick.
+
+The default OAuth permissions include reading the project and its forecast, changing schedules and endpoints, and requesting redelivery. Your role still applies. An older connection keeps its original permissions until you withdraw access.
+
+If a client asks for more access than you intend, decline. For a narrower key, use the [manual setup in the MCP guide](https://docs.greatwait.dev/guides/mcp). Keep credentials out of chat and shared files.
+
+## Make your first call
+
+Replace the placeholder with your own URL, without passwords or tokens. Start a new session and ask your agent.
+
+```text
+Schedule a GreatWait call to <your HTTPS URL> one minute from now, then tell me what it returned.
+```
+
+Check the destination and time before approving. Ask for the [delivery attempt](https://docs.greatwait.dev/guides/mcp#your-first-callback) and compare its HTTP status and duration with the POST at your receiver. A schedule ID alone means the call was scheduled.
+
+[Verify the signature](https://docs.greatwait.dev/guides/verify-callbacks) before acting on callbacks. You can also [diagnose failures](https://docs.greatwait.dev/guides/errors-and-retries#finding-out-what-went-wrong), [cancel future calls](https://docs.greatwait.dev/dashboard/schedules#pause-resume-edit-cancel-or-archive) or [forecast upcoming calls](https://docs.greatwait.dev/guides/operations#whats-coming-up).
 
 ## Connect with Claude Code
 
@@ -101,18 +119,6 @@ permissions first. The skill is generated from GreatWait's first-party docs
 source; [its provenance](skills/greatwait/PROVENANCE.md) records the source
 build and the served copy it matches.
 
-## Use the connection
-
-Try a bounded read first:
-
-> List at most one existing GreatWait schedule. Do not create, change, cancel, or
-> deliver anything, and do not request additional permissions.
-
-Once you are satisfied with the connection, you can ask your agent to schedule a
-callback to an HTTPS endpoint you control, inspect its delivery result, or
-forecast upcoming activity. Review actions that change schedules before allowing
-the agent to perform them.
-
 ## Cursor local installation
 
 Cursor supports local plugins in `~/.cursor/plugins/local`:
@@ -148,12 +154,23 @@ The wrappers are free, with no wrapper surcharge. Normal GreatWait service usage
 pricing applies; installing them does not include unlimited service usage.
 See [GreatWait](https://greatwait.dev) for current service pricing.
 
-To withdraw an OAuth connection, open GreatWait **Settings → Access → Connected
-applications** and withdraw its access. The client will then need a new
-authorization to use the service.
+Cancel unwanted schedules first. Removing a plugin leaves existing schedules and authorizations in place. Open [Settings → Access](https://app.greatwait.dev/settings/access), find your client under **Connected applications** and select **Withdraw access**, then **Withdraw it**. For an API key, choose **Revoke** instead.
+
+## Compatibility and updates
+
+Flow XO maintains these integrations and checks the quickstarts when client setup, permissions or tools change. Follow the [plugin update instructions](plugins/greatwait/README.md#update) for Claude Code and Codex. Update a local Cursor checkout with `git pull --ff-only` from its folder, then reload Cursor.
+
+| Client                        | What we checked on staging                                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code                   | Plugin sign-in, callback and result in 2.1.353 on 19 Dec 2026. Checked the permissions screen in 2.1.354 on 21 Dec and stopped before approval.                      |
+| Codex CLI 0.179.0             | Setup and plugin sign-in, callback and result on 19 Dec 2026. Checked the permissions screen on 21 Dec and stopped before approval.                                  |
+| Cursor CLI 2026.12.15-99da7c2 | Sign-in and tool discovery on 21 Dec 2026. An MCP test client used the same approval to schedule and check the callback. This check did not cover the editor plugin. |
 
 ## Help
 
+For support or private security reports, email support@greatwait.dev. Leave credentials and request data out of public issues.
+
+- [JavaScript SDK](https://docs.greatwait.dev/guides/javascript) and [CLI](https://docs.greatwait.dev/guides/cli)
 - [GreatWait MCP guide](https://docs.greatwait.dev/guides/mcp)
 - [Cursor MCP documentation](https://cursor.com/docs/mcp)
 - [Cursor local plugin installation](https://cursor.com/docs/plugins#test-plugins-locally)

@@ -2,7 +2,7 @@
 name: greatwait
 description: Schedule a call to the user's own app or any API, and read whether it was delivered, through GreatWait's MCP server.
 metadata:
-  version: "841d82482c6f"
+  version: "51a92e47a746"
 ---
 
 # GreatWait
@@ -10,7 +10,7 @@ metadata:
 Use this when a user wants something to happen later, or on a recurring
 schedule, by having GreatWait call their app or an API they choose.
 
-Source digest sha256:841d82482c6f7c3386ff041928aa2ae8fda6b515b2615ea06302af0d97ce30f2. It describes the production API at build b22a3f289ae2.
+Source digest sha256:51a92e47a7468ec2e30bd569bce0bcd8ee93927c90761c33b32f1a0590adf1e7. It describes the production API at build d4ede4e96818.
 
 ## Connect
 

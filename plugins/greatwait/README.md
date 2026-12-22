@@ -20,11 +20,15 @@ codex plugin add greatwait@greatwait
 codex mcp login greatwait
 ```
 
-The last command opens your browser. Choose a project and approve the connection. The connection works in that project only.
+The last command opens your browser. Sign in, choose a project and check the permissions before approving. The connection works in that project only.
 
-By default, your client asks for access to schedules, endpoints and delivery results. It doesn't ask for billing, API keys or members. Check the list before you approve. To choose the access yourself, connect with an API key that has the scopes you pick. The [MCP guide](https://docs.greatwait.dev/guides/mcp) shows how, without this plugin.
+By default, your client asks for access to schedules, endpoints and delivery results. It doesn't ask for billing, API keys or members. Check the list before you approve. To choose the access yourself, connect with an API key that has the scopes you pick.
 
-If you already ran `greatwait setup-agent`, you have the same connection and the full skill and don't need this plugin. To switch, first run `greatwait setup-agent --uninstall --client claude-code` or `--client codex`.
+The default OAuth permissions include reading the project and its forecast, changing schedules and endpoints, and requesting redelivery. Your role still applies. An older connection keeps its original permissions until you withdraw access.
+
+For manual setup, API keys and help, see the [Claude Code](https://docs.greatwait.dev/guides/mcp#claude-code) or [Codex](https://docs.greatwait.dev/guides/mcp#codex) quickstart.
+
+If you already ran `greatwait setup-agent`, you have the same connection and the full skill and don't need this plugin.
 
 ## Make a first call
 
@@ -34,7 +38,7 @@ Start a new session and ask:
 Schedule a GreatWait call to <your HTTPS URL> one minute from now, then tell me what it returned.
 ```
 
-Use a URL you control. Your agent asks before it creates the schedule, then reads the delivery attempt and reports the response.
+Use a URL you control, without credentials. Check the destination and time before approving. Ask for the [delivery attempt](https://docs.greatwait.dev/guides/mcp#your-first-callback) to see the HTTP status and duration.
 
 ## Update
 
