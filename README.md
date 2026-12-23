@@ -6,7 +6,7 @@ Ask your agent to schedule a callback to a URL you control, then check what your
 
 ## Start here
 
-You need a GreatWait account, a project you can access and a public HTTPS URL that accepts a POST. Pick one setup method. If you already installed a plugin, go straight to sign-in.
+You need a GreatWait account and access to a project. For the webhook example, use a public HTTPS URL that accepts a POST. For a [local report](#ask-for-a-report-in-this-conversation), pair your computer instead. Pick one setup method. If you already installed a plugin, go straight to sign-in.
 
 | Client      | Quickstart                                                               | Native plugin                                |
 | ----------- | ------------------------------------------------------------------------ | -------------------------------------------- |
@@ -23,6 +23,17 @@ By default, your client asks for access to schedules, endpoints and delivery res
 The default OAuth permissions include reading the project and its forecast, changing schedules and endpoints, and requesting redelivery. Your role still applies. An older connection keeps its original permissions until you withdraw access.
 
 If a client asks for more access than you intend, decline. For a narrower key, use the [manual setup in the MCP guide](https://docs.greatwait.dev/guides/mcp). Keep credentials out of chat and shared files.
+
+## Ask for a report in this conversation
+
+> Check the build in 20 minutes and report here. Don’t start another build.
+
+Follow the [CLI quickstart](https://docs.greatwait.dev/guides/cli#check-a-build-later-in-this-conversation) to sign in and pair your Mac. Remote MCP alone cannot wake a terminal. Ask the agent to run `greatwait local doctor` in the conversation before approving a timer.
+
+- With the separate Claude Code monitor or a supported background tool in Claude Code or Cursor CLI, keep working while you wait. A foreground wait occupies the turn and needs your agreement.
+- In ordinary Codex, OpenCode or any unverified opening, ask for a receipt and check it later with `greatwait local check <receipt>`. It won’t start a new turn. Terminal support doesn’t imply editor support.
+
+Continuing can use model calls. Closing the conversation ends the follow-up, even if you reopen it. The underlying callback can still be charged at device acceptance. A command approved separately to run unattended still runs. Keep the receipt and check the outcome before trying again.
 
 ## Make your first call
 
