@@ -40,12 +40,6 @@ Schedule a GreatWait call to <your HTTPS URL> one minute from now, then tell me 
 
 Use a URL you control, without credentials. Check the destination and time before approving. Ask for the [delivery attempt](https://docs.greatwait.dev/guides/mcp#your-first-callback) to see the HTTP status and duration.
 
-## Ask for a report here
-
-Try “Check the build in 20 minutes and report here. Don’t start another build.” This needs the [local receiver](https://docs.greatwait.dev/guides/cli#check-a-build-later-in-this-conversation). The hosted connection alone cannot wake a terminal. The Claude Code monitor is separate. In ordinary Codex, ask to check the receipt later.
-
-A live report can use model calls and ends when you close the conversation. A separately approved unattended command still runs.
-
 ## Update
 
 ```sh
