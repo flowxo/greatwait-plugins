@@ -2,7 +2,7 @@
 name: greatwait
 description: Schedule a call to the user's own app or any API, and read whether it was delivered, through GreatWait's MCP server, HTTP API or command line.
 metadata:
-  version: "59be5b8cc388"
+  version: "6a0654b68c61"
 ---
 
 # GreatWait
@@ -10,7 +10,7 @@ metadata:
 Use this when a user wants something to happen later, or on a recurring
 schedule, by having GreatWait call their app or an API they choose.
 
-Source digest sha256:59be5b8cc3883aa818ce47f048d684f69084d505062f180453d3ed3b5805cceb. It describes the production API at build faf6bc01e2ef and, from npm, @greatwait/api-client@0.4.12, @greatwait/cli@0.4.12 and @greatwait/contracts@0.4.12.
+Source digest sha256:6a0654b68c6172611ec882dfd8b0207126e229fc137201e1ebead13c286d238d. It describes the production API at build 00a259a6acf7 and, from npm, @greatwait/api-client@0.4.12, @greatwait/cli@0.4.12 and @greatwait/contracts@0.4.12.
 
 ## Connect
 
