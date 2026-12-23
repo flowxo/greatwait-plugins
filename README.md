@@ -63,8 +63,38 @@ codex plugin add greatwait@greatwait
 codex mcp login greatwait
 ```
 
-The [Claude Code and Codex guide](plugins/greatwait/README.md) covers a first
-callback, updates, uninstalling, and withdrawing access.
+The last command opens your browser to sign in. The
+[Claude Code and Codex guide](plugins/greatwait/README.md) covers a first
+callback and withdrawing access.
+
+### Update or remove the Claude Code or Codex plugin
+
+To update, run these, then start a new session. Your sign-in stays. The version
+changes whenever anything in the plugin does.
+
+```sh
+claude plugin marketplace update greatwait
+claude plugin update greatwait@greatwait
+```
+
+```sh
+codex plugin marketplace upgrade greatwait
+```
+
+To remove it, cancel the schedules you no longer want, then sign out first,
+while your agent still knows the connection.
+
+```sh
+claude mcp logout plugin:greatwait:greatwait
+claude plugin uninstall greatwait@greatwait
+claude plugin marketplace remove greatwait
+```
+
+```sh
+codex mcp logout greatwait
+codex plugin remove greatwait@greatwait
+codex plugin marketplace remove greatwait
+```
 
 ## Connect with Antigravity CLI
 
@@ -169,7 +199,7 @@ Cancel unwanted schedules first. Removing a plugin leaves existing schedules and
 
 ## Compatibility and updates
 
-Flow XO maintains these integrations and checks the quickstarts when client setup, permissions or tools change. Follow the [plugin update instructions](plugins/greatwait/README.md#update) for Claude Code and Codex. Update a local Cursor checkout with `git pull --ff-only` from its folder, then reload Cursor.
+Flow XO maintains these integrations and checks the quickstarts when client setup, permissions or tools change. Follow the [plugin update instructions](#update-or-remove-the-claude-code-or-codex-plugin) for Claude Code and Codex. Update a local Cursor checkout with `git pull --ff-only` from its folder, then reload Cursor.
 
 | Client                        | What we checked on staging                                                                                                                                           |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

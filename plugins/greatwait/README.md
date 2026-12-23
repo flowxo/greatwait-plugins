@@ -4,31 +4,17 @@ Ask your coding agent to call a URL later, once or on a schedule, and to tell yo
 
 You need a [GreatWait](https://greatwait.dev) account. You can create one while you sign in.
 
-## Install in Claude Code
+## Sign in
 
-```sh
-claude plugin marketplace add flowxo/greatwait-plugins
-claude plugin install greatwait@greatwait
-claude mcp login plugin:greatwait:greatwait
-```
+The steps for each agent, including how to update or remove this plugin, are in the [GreatWait plugins guide](https://github.com/flowxo/greatwait-plugins#readme).
 
-## Install in Codex
-
-```sh
-codex plugin marketplace add flowxo/greatwait-plugins
-codex plugin add greatwait@greatwait
-codex mcp login greatwait
-```
-
-The last command opens your browser. Sign in, choose a project and check the permissions before approving. The connection works in that project only.
+Signing in opens your browser. Sign in, choose a project and check the permissions before approving. The connection works in that project only.
 
 By default, your client asks for access to schedules, endpoints and delivery results. It doesn't ask for billing, API keys or members. Check the list before you approve. To choose the access yourself, connect with an API key that has the scopes you pick.
 
 The default OAuth permissions include reading the project and its forecast, changing schedules and endpoints, and requesting redelivery. Your role still applies. An older connection keeps its original permissions until you withdraw access.
 
 For manual setup, API keys and help, see the [Claude Code](https://docs.greatwait.dev/guides/mcp#claude-code) or [Codex](https://docs.greatwait.dev/guides/mcp#codex) quickstart.
-
-If you already ran `greatwait setup-agent`, you have the same connection and the full skill and don't need this plugin.
 
 ## Make a first call
 
@@ -40,40 +26,13 @@ Schedule a GreatWait call to <your HTTPS URL> one minute from now, then tell me 
 
 Use a URL you control, without credentials. Check the destination and time before approving. Ask for the [delivery attempt](https://docs.greatwait.dev/guides/mcp#your-first-callback) to see the HTTP status and duration.
 
-## Update
+## Before you remove it
 
-```sh
-claude plugin marketplace update greatwait
-claude plugin update greatwait@greatwait
-```
-
-```sh
-codex plugin marketplace upgrade greatwait
-```
-
-Then start a new session. Your sign-in stays. The version changes whenever anything in the plugin does.
-
-## Uninstall
-
-Sign out first, while your agent still knows the connection.
-
-```sh
-claude mcp logout plugin:greatwait:greatwait
-claude plugin uninstall greatwait@greatwait
-claude plugin marketplace remove greatwait
-```
-
-```sh
-codex mcp logout greatwait
-codex plugin remove greatwait@greatwait
-codex plugin marketplace remove greatwait
-```
-
-Schedules you created keep running. Cancel the ones you no longer want before you uninstall.
+Schedules you created keep running after the plugin is gone. Cancel the ones you no longer want first.
 
 ## Withdraw access
 
-Uninstalling doesn't end the access you approved. To end it, open [Settings → Access](https://app.greatwait.dev/settings/access), find your agent under **Connected applications**, select **Withdraw access**, then **Withdraw it**. Its next call is refused.
+Removing the plugin doesn't end the access you approved. To end it, open [Settings → Access](https://app.greatwait.dev/settings/access), find your agent under **Connected applications**, select **Withdraw access**, then **Withdraw it**. Its next call is refused.
 
 ## Help
 
