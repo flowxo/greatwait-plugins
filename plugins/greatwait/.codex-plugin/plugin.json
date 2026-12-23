@@ -1,6 +1,6 @@
 {
   "name": "greatwait",
-  "version": "1.2.0+ca944a4fec1f",
+  "version": "1.2.1+4b359a36b9dc",
   "description": "Schedule webhook callbacks, inspect deliveries, and forecast upcoming activity with GreatWait.",
   "author": {
     "name": "Flow XO",
@@ -34,8 +34,6 @@
     "defaultPrompt": [
       "Schedule a GreatWait call to my HTTPS URL one minute from now, then tell me what it returned.",
       "Show my GreatWait schedules and whether their last calls succeeded."
-    ],
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png"
+    ]
   }
 }
