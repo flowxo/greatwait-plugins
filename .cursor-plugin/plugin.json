@@ -1,7 +1,7 @@
 {
   "name": "greatwait",
   "displayName": "GreatWait",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Reliable webhook scheduling for your agent, your app, and you! Schedule callbacks, inspect deliveries, and forecast upcoming webhook activity with GreatWait.",
   "author": {
     "name": "Flow XO"
